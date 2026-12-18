@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/media/scene-0.webp" />
   <link rel="stylesheet" href="assets/css/styles.css" />
-  <link rel="stylesheet" href="assets/css/immersive.css" />
+  <link rel="stylesheet" href="assets/css/immersive.css?v=2.1" />
 </head>
 <body>
   <a class="v2-skip" href="#main-content">Lewati ke isi / Skip to content</a>
@@ -113,29 +114,38 @@
       <div class="v2-notice"><div class="feb-container"><span data-v2-id="Purwarupa desain tidak resmi • Gambar ilustratif • Data program dan jadwal belum diverifikasi." data-v2-en="Unofficial design preview • Illustrative imagery • Program data and dates are unverified.">Purwarupa desain tidak resmi • Gambar ilustratif • Data program dan jadwal belum diverifikasi.</span><a href="https://feb.ugm.ac.id" data-v2-id="Situs resmi ↗" data-v2-en="Official site ↗">Situs resmi ↗</a></div></div>
       <!-- 3. Dynamic Profile Hero -->
       <section class="feb-section feb-hero v2-hero" data-wp-block="[feb_ugm_hero] · Profile-Aware Cinematic Hero">
-        <div class="v2-hero-media" aria-hidden="true"><video id="v2-hero-video" muted loop playsinline preload="none" poster="assets/media/campus-poster.webp" data-webm="assets/media/campus-motion.webm" data-mp4="assets/media/campus-motion.mp4"></video></div>
+        <div class="v2-hero-media" aria-hidden="true">
+          <div class="v2-scene is-current" data-scene="0" style="--scene-image:url('assets/media/scene-0.webp')"></div>
+          <div class="v2-scene" data-scene="1" style="--scene-image:url('assets/media/scene-1.webp')"></div>
+          <div class="v2-scene" data-scene="2" style="--scene-image:url('assets/media/scene-2.webp')"></div>
+          <div class="v2-scene" data-scene="3" style="--scene-image:url('assets/media/scene-3.webp')"></div>
+        </div>
         <div class="feb-container feb-hero-grid">
           <div class="feb-hero-copy">
-            <div class="feb-parent-pill">
-              <span class="feb-parent-dot"></span>
-              <span id="hero-badge">Fakultas Ekonomika dan Bisnis · Universitas Gadjah Mada</span>
-            </div>
-            <p class="feb-eyebrow-orange-light" id="hero-eyebrow">AACSB Accredited · Top 6% Business Schools Worldwide</p>
+            <div class="feb-parent-pill"><span class="feb-parent-dot"></span><span id="hero-badge">Fakultas Ekonomika dan Bisnis · Universitas Gadjah Mada</span></div>
+            <p class="feb-eyebrow-orange-light" id="hero-eyebrow"></p>
             <h1 class="feb-hero-title" id="hero-title">Menginspirasi Pemimpin Masa Depan Berintegritas.</h1>
-            <p class="feb-hero-sub" id="hero-subtitle">Ekosistem pendidikan tinggi ekonomi, akuntansi, dan manajemen terkemuka di Indonesia—dari Sarjana (S1 &amp; IUP), Profesi (PPAk), Magister Profesional (MBA, MAKSI, MEP), hingga Magister Sains &amp; Doktor (MD).</p>
-
-            <div class="feb-hero-ctas">
-              <a href="#programs" class="feb-btn feb-btn-orange feb-btn-lg" id="hero-cta-primary">Jelajahi Program Studi</a>
-              <button type="button" class="feb-btn feb-btn-outline-light feb-btn-lg" data-open-modal="brochure" data-i18n="cta_brochure">Simulasi Brosur</button>
-            </div>
-
-            <div class="feb-hero-metrics" id="hero-metrics">
-              <!-- Hydrated per profile -->
-            </div>
+            <div class="v2-scene-headline" id="v2-scene-headline" aria-hidden="true" hidden></div>
           </div>
-
         </div>
-        <div class="v2-media-controls"><span data-v2-id="Visual konsep, bukan dokumentasi kampus" data-v2-en="Concept imagery, not campus footage">Visual konsep, bukan dokumentasi kampus</span><button type="button" id="v2-motion" aria-pressed="false" data-v2-id="Jeda gerak" data-v2-en="Pause motion">Jeda gerak</button></div>
+        <div class="v2-film-bottom feb-container">
+          <div class="v2-film-chapters" role="group" aria-label="Pilih adegan visual" hidden>
+            <button type="button" data-scene-pick="0" aria-pressed="true"><span>01</span> <span data-v2-id="Kampus" data-v2-en="Campus">Kampus</span></button>
+            <button type="button" data-scene-pick="1" aria-pressed="false"><span>02</span> <span data-v2-id="Belajar" data-v2-en="Learning">Belajar</span></button>
+            <button type="button" data-scene-pick="2" aria-pressed="false"><span>03</span> <span data-v2-id="Memimpin" data-v2-en="Leadership">Memimpin</span></button>
+            <button type="button" data-scene-pick="3" aria-pressed="false"><span>04</span> <span data-v2-id="Berdampak" data-v2-en="Impact">Berdampak</span></button>
+          </div>
+          <div class="v2-media-controls"><span data-v2-id="Visual ilustratif, bukan dokumentasi kampus" data-v2-en="Illustrative imagery, not campus footage">Visual ilustratif, bukan dokumentasi kampus</span><button type="button" id="v2-motion" aria-pressed="false" hidden>Jeda gerak</button></div>
+        </div>
+        <a class="v2-film-scroll" href="#v2-hero-intro" data-v2-id="Jelajahi ↓" data-v2-en="Explore ↓">Jelajahi ↓</a>
+      </section>
+      <section class="v2-intro-band" id="v2-hero-intro" data-wp-block="[feb_ugm_intro] · Profile Intro">
+        <div class="feb-container v2-intro-grid">
+          <div><p class="feb-hero-sub" id="hero-subtitle">Ekosistem pendidikan tinggi ekonomi, akuntansi, dan manajemen.</p>
+            <div class="feb-hero-ctas"><a href="#programs" class="feb-btn feb-btn-orange feb-btn-lg" id="hero-cta-primary">Jelajahi Program Studi</a><button type="button" class="feb-btn feb-btn-outline-ink feb-btn-lg" data-open-modal="brochure" data-i18n="cta_brochure">Simulasi Brosur</button></div>
+          </div>
+          <div class="feb-hero-metrics" id="hero-metrics"></div>
+        </div>
       </section>
       <!-- Editorial introduction -->
       <section class="feb-section v2-editorial" data-wp-block="[feb_ugm_story] · Editorial Story">
@@ -530,6 +540,6 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/logic.js"></script>
   <script src="assets/js/app.js"></script>
-  <script src="assets/js/immersive.js"></script>
+  <script src="assets/js/immersive.js?v=2.1"></script>
 </body>
 </html>
