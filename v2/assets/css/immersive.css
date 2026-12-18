@@ -171,7 +171,7 @@ body{overflow-x:clip}
 }
 
 /* V2.1 Motion direction — cinematic chapter montage, not a documentary video. */
-.v2-hero{min-height:clamp(590px,calc(100svh - 174px),900px);padding:90px 0 125px;align-items:center}
+.v2-hero{min-height:clamp(590px,calc(100svh - 214px),900px);padding:90px 0 125px;align-items:center}
 .v2-hero-media{background:#293029 url('../media/scene-0.webp') center/cover no-repeat;overflow:hidden}
 .v2-scene{position:absolute;inset:-5%;background-image:var(--scene-image);background-size:cover;background-position:center;opacity:0;transform:translateY(var(--scroll-shift,0px)) scale(1.03);transition:opacity .85s cubic-bezier(.45,0,.2,1);will-change:opacity}
 .v2-scene.is-current{opacity:1;z-index:1}
@@ -228,3 +228,9 @@ body{overflow-x:clip}
 /* Inspector labels must never intercept actual controls; anchor the new intro block. */
 .v2-intro-band{position:relative}
 .feb-root.is-wp-map [data-wp-block]::before{pointer-events:none}
+
+/* Scene URLs resolve from the stylesheet, including GitHub Pages subpaths. */
+.v2-scene[data-scene="0"]{background-image:url("../media/scene-0.webp")}
+.v2-scene[data-scene="1"]{background-image:url("../media/scene-1.webp")}
+.v2-scene[data-scene="2"]{background-image:url("../media/scene-2.webp")}
+.v2-scene[data-scene="3"]{background-image:url("../media/scene-3.webp")}
