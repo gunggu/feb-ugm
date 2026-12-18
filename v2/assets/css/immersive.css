@@ -225,3 +225,6 @@ body{overflow-x:clip}
  .v2-intro-band .feb-metric-lbl{font-size:.68rem}
 }
 @media(prefers-reduced-motion:reduce){.v2-scene,.v2-editorial-image img{transform:none!important}.v2-caption-enter,.v2-revealed,.v2-mega-panel{animation:none!important}.v2-scene{transition:none!important}}
+/* Inspector labels must never intercept actual controls; anchor the new intro block. */
+.v2-intro-band{position:relative}
+.feb-root.is-wp-map [data-wp-block]::before{pointer-events:none}
