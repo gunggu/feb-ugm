@@ -3,7 +3,7 @@
 Original FEB-inspired interface, designed to test the cinematic experience without replacing V1. This is an unofficial design prototype, not the official FEB UGM site. All inherited program claims, rankings, tuition, and dates must be independently validated before institutional publication.
 
 ## Features
-- Silent looped motion from an AI-generated illustrative campus photograph (8 seconds), not documentary footage. Poster fallback and reduced-motion support; pause/resume controls and off-screen pause.
+- Silent looped motion from an AI-generated illustrative campus photograph (8 seconds), not documentary footage. WebM and MP4 formats, poster fallback and reduced-motion support; pause/resume controls and off-screen pause.
 - Responsive mega navigation, seven profile switches, bilingual interface, program filter and up-to-three comparator inherited from V1.
 - Three-question program advisor using deterministic filtering, not eligibility decisions.
 - Editorial introduction and original campus explorer. Existing event/admissions examples are retained as demo data.

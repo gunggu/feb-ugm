@@ -14,17 +14,17 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!panel.hidden){setMega(false);if(window.innerWidth<=1100){setMobile(true);mobile.focus();}else mega.focus();}else if(nav.classList.contains('v2-open')){setMobile(false);mobile.focus();}}});
   window.addEventListener('resize',()=>{if(window.innerWidth>1100)setMobile(false);});
   const video=$('#v2-hero-video'), motion=$('#v2-motion'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let wantsMotion=!reduce.matches, inView=true, failed=false;
+  let wantsMotion=!reduce.matches, inView=true, failed=false, triedFallback=false;
   function motionLabel(){
     motion.textContent=failed?t('Gerak tidak tersedia','Motion unavailable'):wantsMotion?t('Jeda gerak','Pause motion'):t('Putar gerak','Play motion');
     motion.setAttribute('aria-pressed',String(!wantsMotion));motion.disabled=failed;
   }
   function applyMotion(){
     if(!wantsMotion||!inView||document.hidden||failed){video.pause();motionLabel();return;}
-    if(!video.src)video.src=video.dataset.src;
+    if(!video.getAttribute('src'))video.src=video.canPlayType('video/webm; codecs=vp9')?video.dataset.webm:video.dataset.mp4;
     video.play().catch(()=>{wantsMotion=false;motionLabel();});motionLabel();
   }
-  video.addEventListener('error',()=>{failed=true;video.hidden=true;motionLabel();});
+  video.addEventListener('error',()=>{if(!triedFallback&&video.getAttribute('src')===video.dataset.webm){triedFallback=true;video.src=video.dataset.mp4;applyMotion();return;}failed=true;video.hidden=true;motionLabel();});
   motion.addEventListener('click',()=>{wantsMotion=!wantsMotion;applyMotion();});
   reduce.addEventListener('change',()=>{wantsMotion=!reduce.matches;applyMotion();});
   document.addEventListener('visibilitychange',applyMotion);
