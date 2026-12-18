@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEB UGM — Immersive Academic Experience (Preview V2)</title>
+  <meta name="description" content="Purwarupa Desain Modern Terpadu FEB UGM dan seluruh Program Studi (S1, IUP, PPAk, MBA/MM, MAKSI, MEP, MD MSc & S3)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/immersive.css" />
+</head>
+<body>
+  <a class="v2-skip" href="#main-content">Lewati ke isi / Skip to content</a>
+  <div class="feb-root" id="feb-root" data-profile="feb" data-lang="id">
+
+    <!-- 1. Institutional Topbar + Multi-Prodi Profile Switcher -->
+    <div class="feb-topbar" role="region" aria-label="Navigasi Institusi UGM dan FEB UGM">
+      <div class="feb-container feb-topbar-inner">
+        <div class="feb-crumbs">
+          <a href="https://ugm.ac.id" target="_blank" rel="noopener noreferrer">Universitas Gadjah Mada</a> <a class="v2-preview-link" href="../" aria-label="Lihat versi pertama">V1 ↗</a>
+          <span class="feb-sep" aria-hidden="true">/</span>
+          <a href="#top" class="feb-crumb-active" data-switch-profile="feb">FEB UGM</a>
+          <span class="feb-sep" aria-hidden="true">/</span>
+          <span class="feb-crumb-current" id="topbar-prodi-label">Portal Induk Fakultas</span>
+        </div>
+
+        <div class="feb-topbar-tools">
+          <label class="feb-prodi-select-wrap" for="prodi-switcher">
+            <span class="feb-prodi-select-lbl" data-i18n="switch_prodi">Profil:</span>
+            <select id="prodi-switcher" class="feb-prodi-select" aria-label="Pilih Profil Situs Prodi FEB UGM">
+              <option value="feb">Portal Induk FEB UGM (Semua Jenjang)</option>
+              <option value="s1">Sarjana (S1) &amp; IUP</option>
+              <option value="ppak">Profesi Akuntan (PPAk)</option>
+              <option value="mba">MBA / Magister Manajemen (MM)</option>
+              <option value="maksi">Magister Akuntansi (MAKSI)</option>
+              <option value="mep">Magister Ekonomika Pembangunan (MEP)</option>
+              <option value="md">Magister Sains &amp; Doktor (MSc / S3)</option>
+            </select>
+          </label>
+
+          <button type="button" class="feb-chip" id="btn-header-theme" aria-pressed="false" title="Ubah gaya header antara FEB Light dan Executive Dark">
+            <span id="header-theme-label">FEB Light</span>
+          </button>
+
+          <button type="button" class="feb-chip" id="btn-wp-map" aria-pressed="false" title="Tampilkan batas modul Shortcode & Gutenberg WordPress">
+            <span class="feb-dot"></span>
+            <span>WP Map</span>
+          </button>
+
+          <div class="feb-lang-group" role="group" aria-label="Pilihan Bahasa">
+            <button type="button" class="feb-lang-btn is-active" data-lang-btn="id">ID</button>
+            <button type="button" class="feb-lang-btn" data-lang-btn="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Sticky Co-Branded Header -->
+    <header class="feb-header is-light" id="top">
+      <div class="feb-container feb-header-inner">
+        <a href="#top" class="feb-brand" aria-label="Beranda FEB UGM">
+          <span class="v2-wordmark" aria-hidden="true">FEB<span>UGM</span></span>
+          <span class="feb-brand-text">
+            <span class="feb-brand-lockup">
+              
+              <span class="feb-brand-pipe" id="brand-pipe" hidden>|</span>
+              <span class="feb-brand-title" id="brand-title">Fakultas Ekonomika dan Bisnis</span>
+            </span>
+            <span class="feb-brand-sub" id="brand-sub">Universitas Gadjah Mada · Terakreditasi AACSB</span>
+          </span>
+        </a>
+
+        <button type="button" id="v2-mobile-menu" class="v2-mobile-menu" aria-controls="v2-primary-nav" aria-expanded="false"><span data-v2-id="Menu" data-v2-en="Menu">Menu</span> <span aria-hidden="true">☰</span></button>
+        <nav class="feb-nav" id="v2-primary-nav" aria-label="Navigasi Utama">
+          <button class="v2-mega-trigger" id="v2-mega-trigger" type="button" aria-controls="v2-mega-panel" aria-expanded="false"><span data-v2-id="Program studi" data-v2-en="Programs">Program studi</span> <span aria-hidden="true">⌄</span></button>
+          <a href="#departments" data-i18n="nav_departments">Departemen &amp; Riset</a>
+          <a href="#admissions" data-i18n="nav_admissions">Admisi</a>
+          <a href="#events" data-i18n="nav_events">Agenda</a>
+          <a href="#v2-finder" class="v2-nav-finder" data-v2-id="Temukan program" data-v2-en="Find a program">Temukan program</a>
+        </nav>
+
+        <div class="feb-header-actions">
+          <button type="button" class="feb-btn feb-btn-outline-ink feb-btn-brochure-hdr" data-open-modal="brochure" data-i18n="btn_brochure">Brosur</button>
+          <a href="https://um.ugm.ac.id" target="_blank" rel="noopener noreferrer" class="feb-btn feb-btn-orange" data-i18n="btn_apply">Daftar UM UGM</a>
+        </div>
+      </div>
+
+      <div id="v2-mega-panel" class="v2-mega-panel" hidden>
+        <div class="feb-container v2-mega-grid">
+          <div><h3 data-v2-id="Mulai perjalanan akademik" data-v2-en="Begin your academic journey">Mulai perjalanan akademik</h3><p data-v2-id="Pilih jenjang dan temukan jalur pendidikan Anda." data-v2-en="Choose your level and discover your education pathway.">Pilih jenjang dan temukan jalur pendidikan Anda.</p><a href="#v2-finder" class="feb-btn feb-btn-orange" data-v2-id="Temukan program →" data-v2-en="Find a program →">Temukan program →</a></div>
+          <div><h4 data-v2-id="Sarjana & profesi" data-v2-en="Undergraduate & professional">Sarjana &amp; profesi</h4><a href="#programs" data-switch-profile="s1">S1 &amp; IUP</a><a href="#programs" data-switch-profile="ppak">PPAk</a></div>
+          <div><h4 data-v2-id="Magister profesional" data-v2-en="Professional master's">Magister profesional</h4><a href="#programs" data-switch-profile="mba">MBA / MM</a><a href="#programs" data-switch-profile="maksi">MAKSI</a><a href="#programs" data-switch-profile="mep">MEP</a></div>
+          <div><h4 data-v2-id="Riset & studi lanjut" data-v2-en="Research & advanced study">Riset &amp; studi lanjut</h4><a href="#programs" data-switch-profile="md">MSc &amp; S3</a><a href="#departments" data-v2-id="Departemen & riset" data-v2-en="Departments & research">Departemen &amp; riset</a><a href="#programs" data-switch-profile="feb" data-v2-id="Semua program" data-v2-en="All programs">Semua program</a></div>
+        </div>
+      </div>
+      <!-- Quick Prodi Pills Bar (Mobile & Desktop Fast Switcher) -->
+      <div class="feb-prodi-ribbon" role="group" aria-label="Pilih Prodi FEB UGM">
+        <div class="feb-container feb-ribbon-inner" id="prodi-ribbon">
+          <button type="button" class="feb-ribbon-pill is-active" data-switch-profile="feb">Portal FEB UGM</button>
+          <button type="button" class="feb-ribbon-pill" data-switch-profile="s1">S1 &amp; IUP</button>
+          <button type="button" class="feb-ribbon-pill" data-switch-profile="ppak">PPAk</button>
+          <button type="button" class="feb-ribbon-pill" data-switch-profile="mba">MBA / MM</button>
+          <button type="button" class="feb-ribbon-pill" data-switch-profile="maksi">MAKSI</button>
+          <button type="button" class="feb-ribbon-pill" data-switch-profile="mep">MEP</button>
+          <button type="button" class="feb-ribbon-pill" data-switch-profile="md">MD (MSc &amp; S3)</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1"><noscript><p class="v2-notice">Aktifkan JavaScript untuk menggunakan pencari program dan simulasi interaktif. Kunjungi <a href="https://feb.ugm.ac.id">situs resmi FEB UGM</a>.</p></noscript>
+      <div class="v2-notice"><div class="feb-container"><span data-v2-id="Purwarupa desain tidak resmi • Gambar ilustratif • Data program dan jadwal belum diverifikasi." data-v2-en="Unofficial design preview • Illustrative imagery • Program data and dates are unverified.">Purwarupa desain tidak resmi • Gambar ilustratif • Data program dan jadwal belum diverifikasi.</span><a href="https://feb.ugm.ac.id" data-v2-id="Situs resmi ↗" data-v2-en="Official site ↗">Situs resmi ↗</a></div></div>
+      <!-- 3. Dynamic Profile Hero -->
+      <section class="feb-section feb-hero v2-hero" data-wp-block="[feb_ugm_hero] · Profile-Aware Cinematic Hero">
+        <div class="v2-hero-media" aria-hidden="true"><video id="v2-hero-video" muted loop playsinline preload="none" poster="assets/media/campus-poster.webp" data-src="assets/media/campus-motion.mp4"></video></div>
+        <div class="feb-container feb-hero-grid">
+          <div class="feb-hero-copy">
+            <div class="feb-parent-pill">
+              <span class="feb-parent-dot"></span>
+              <span id="hero-badge">Fakultas Ekonomika dan Bisnis · Universitas Gadjah Mada</span>
+            </div>
+            <p class="feb-eyebrow-orange-light" id="hero-eyebrow">AACSB Accredited · Top 6% Business Schools Worldwide</p>
+            <h1 class="feb-hero-title" id="hero-title">Menginspirasi Pemimpin Masa Depan Berintegritas.</h1>
+            <p class="feb-hero-sub" id="hero-subtitle">Ekosistem pendidikan tinggi ekonomi, akuntansi, dan manajemen terkemuka di Indonesia—dari Sarjana (S1 &amp; IUP), Profesi (PPAk), Magister Profesional (MBA, MAKSI, MEP), hingga Magister Sains &amp; Doktor (MD).</p>
+
+            <div class="feb-hero-ctas">
+              <a href="#programs" class="feb-btn feb-btn-orange feb-btn-lg" id="hero-cta-primary">Jelajahi Program Studi</a>
+              <button type="button" class="feb-btn feb-btn-outline-light feb-btn-lg" data-open-modal="brochure" data-i18n="cta_brochure">Simulasi Brosur</button>
+            </div>
+
+            <div class="feb-hero-metrics" id="hero-metrics">
+              <!-- Hydrated per profile -->
+            </div>
+          </div>
+
+        </div>
+        <div class="v2-media-controls"><span data-v2-id="Visual konsep, bukan dokumentasi kampus" data-v2-en="Concept imagery, not campus footage">Visual konsep, bukan dokumentasi kampus</span><button type="button" id="v2-motion" aria-pressed="false" data-v2-id="Jeda gerak" data-v2-en="Pause motion">Jeda gerak</button></div>
+      </section>
+      <!-- Editorial introduction -->
+      <section class="feb-section v2-editorial" data-wp-block="[feb_ugm_story] · Editorial Story">
+        <div class="feb-container v2-editorial-grid">
+          <div class="v2-editorial-image"><img src="assets/media/campus-poster.webp" alt="Ilustrasi suasana pembelajaran dan interaksi mahasiswa di kampus Indonesia" width="1800" height="600" loading="lazy"><span data-v2-id="Ilustrasi konsep kampus" data-v2-en="Campus concept illustration">Ilustrasi konsep kampus</span></div>
+          <div class="v2-editorial-copy">
+            <p class="feb-eyebrow-burnt" data-v2-id="Pendidikan yang berdampak" data-v2-en="Education with impact">Pendidikan yang berdampak</p>
+            <h2 class="feb-heading" data-v2-id="Belajar hari ini. Membentuk masa depan." data-v2-en="Learn today. Shape tomorrow.">Belajar hari ini. Membentuk masa depan.</h2>
+            <p data-v2-id="Dari ruang kelas hingga dunia profesional, jelajahi ekosistem pembelajaran ekonomi, akuntansi dan manajemen yang menghubungkan ilmu, praktik, dan tanggung jawab sosial." data-v2-en="From the classroom to the professional world, explore economics, accounting and management through knowledge, practice and social responsibility.">Dari ruang kelas hingga dunia profesional, jelajahi ekosistem pembelajaran ekonomi, akuntansi dan manajemen yang menghubungkan ilmu, praktik, dan tanggung jawab sosial.</p>
+            <a href="#departments" class="v2-text-link" data-v2-id="Kenali bidang keilmuan →" data-v2-en="Explore academic disciplines →">Kenali bidang keilmuan →</a>
+          </div>
+        </div>
+      </section>
+      <section class="feb-section v2-finder" id="v2-finder" data-wp-block="[feb_ugm_advisor] · Guided Program Finder">
+        <div class="feb-container v2-finder-grid">
+          <div><p class="feb-eyebrow-orange-light" data-v2-id="Pandu pilihan studi" data-v2-en="Guide your study choice">Pandu pilihan studi</p><h2 class="feb-heading feb-heading-light" data-v2-id="Jalur mana yang sesuai untuk Anda?" data-v2-en="Which pathway fits you?">Jalur mana yang sesuai untuk Anda?</h2><p class="feb-lead feb-lead-light" data-v2-id="Jawab tiga pertanyaan singkat untuk menyaring program. Hasilnya adalah rekomendasi eksplorasi, bukan keputusan admisi." data-v2-en="Answer three quick questions to filter programs. Results are for exploration, not admissions decisions.">Jawab tiga pertanyaan singkat untuk menyaring program. Hasilnya adalah rekomendasi eksplorasi, bukan keputusan admisi.</p></div>
+          <div class="v2-finder-card">
+            <form id="v2-finder-form">
+              <div class="v2-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+              <p id="v2-step-count" class="v2-step-count" aria-live="polite">1 / 3</p>
+              <fieldset data-v2-step="0"><legend data-v2-id="Jenjang yang Anda tuju?" data-v2-en="Which level are you seeking?">Jenjang yang Anda tuju?</legend><label><input type="radio" name="level" value="s1" required> <span>S1 / IUP</span></label><label><input type="radio" name="level" value="profesi"> <span data-v2-id="Profesi" data-v2-en="Professional">Profesi</span></label><label><input type="radio" name="level" value="s2"> <span data-v2-id="Magister (S2)" data-v2-en="Master's (S2)">Magister (S2)</span></label><label><input type="radio" name="level" value="s3"> <span data-v2-id="Doktor (S3)" data-v2-en="Doctoral (S3)">Doktor (S3)</span></label></fieldset>
+              <fieldset data-v2-step="1" hidden><legend data-v2-id="Kampus yang Anda pertimbangkan?" data-v2-en="Which campus suits you?">Kampus yang Anda pertimbangkan?</legend><label><input type="radio" name="campus" value="all" checked> <span data-v2-id="Fleksibel" data-v2-en="Flexible">Fleksibel</span></label><label><input type="radio" name="campus" value="yogyakarta"> Yogyakarta</label><label><input type="radio" name="campus" value="jakarta"> Jakarta</label></fieldset>
+              <fieldset data-v2-step="2" hidden><legend data-v2-id="Preferensi bahasa pengantar?" data-v2-en="Preferred study language?">Preferensi bahasa pengantar?</legend><label><input type="radio" name="lang" value="all" checked> <span data-v2-id="Fleksibel" data-v2-en="Flexible">Fleksibel</span></label><label><input type="radio" name="lang" value="id"> Bahasa Indonesia</label><label><input type="radio" name="lang" value="en"> English</label></fieldset>
+              <div class="v2-finder-actions"><button type="button" id="v2-finder-back" class="feb-btn feb-btn-outline-ink" hidden data-v2-id="Kembali" data-v2-en="Back">Kembali</button><button type="button" id="v2-finder-next" class="feb-btn feb-btn-orange" data-v2-id="Lanjut →" data-v2-en="Next →">Lanjut →</button></div>
+              <p id="v2-finder-error" role="status"></p>
+            </form>
+            <div id="v2-finder-result" hidden aria-live="polite" tabindex="-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Impact Bento & Monochrome Accreditations -->
+      <section class="feb-section feb-surface-alabaster" data-wp-block="[feb_ugm_rankings] · Institutional Impact & AACSB">
+        <div class="feb-container">
+          <div class="feb-section-head">
+            <p class="feb-eyebrow-burnt" data-i18n="rank_eyebrow">Rekognisi Global &amp; Kepercayaan Institusi</p>
+            <h2 class="feb-heading" data-i18n="rank_heading">Keunggulan Akademik Terakreditasi Internasional</h2>
+          </div>
+
+          <div class="feb-bento-grid" id="bento-grid">
+            <!-- Hydrated per profile -->
+          </div>
+
+          <div class="feb-accred-strip" aria-label="Akreditasi Resmi FEB UGM">
+            <div class="feb-accred-item">
+              <span class="feb-accred-mark">AACSB</span>
+              <span class="feb-accred-sub">Accredited · USA (Top 6%)</span>
+            </div>
+            <div class="feb-accred-item">
+              <span class="feb-accred-mark">QS 2026</span>
+              <span class="feb-accred-sub">#1 Indonesia · #30 Asia MBA</span>
+            </div>
+            <div class="feb-accred-item">
+              <span class="feb-accred-mark">LAMEMBA</span>
+              <span class="feb-accred-sub">Akreditasi Unggul Nasional</span>
+            </div>
+            <div class="feb-accred-item">
+              <span class="feb-accred-mark">ABEST21</span>
+              <span class="feb-accred-sub">Excellent · Japan</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Universal Cross-Level Program Finder & Comparator -->
+      <section id="programs" class="feb-section feb-surface-white" data-wp-block="[feb_ugm_program_finder] · Multi-Prodi Comparator">
+        <div class="feb-container">
+          <div class="feb-section-head">
+            <p class="feb-eyebrow-burnt" id="comp-eyebrow">Pencari &amp; Pembanding Program Studi</p>
+            <h2 class="feb-heading" id="comp-heading">Temukan Jenjang &amp; Jalur Studi FEB UGM yang Tepat</h2>
+            <p class="feb-lead" id="comp-desc">Saring program berdasarkan jenjang, departemen, kampus, atau bahasa pengantar—dan pilih hingga 3 program untuk dibandingkan berdampingan.</p>
+          </div>
+
+          <div class="feb-filter-bar" role="region" aria-label="Filter Program Studi">
+            <div class="feb-filter-group">
+              <span class="feb-filter-lbl" data-i18n="f_level">Jenjang</span>
+              <div class="feb-pills" data-filter-group="level" id="filter-level-pills">
+                <button type="button" class="feb-pill is-active" data-val="all" data-i18n="f_all">Semua</button>
+                <button type="button" class="feb-pill" data-val="s1">S1 / IUP</button>
+                <button type="button" class="feb-pill" data-val="profesi">Profesi</button>
+                <button type="button" class="feb-pill" data-val="s2">Magister (S2)</button>
+                <button type="button" class="feb-pill" data-val="s3">Doktor (S3)</button>
+              </div>
+            </div>
+
+            <div class="feb-filter-group">
+              <span class="feb-filter-lbl" data-i18n="f_campus">Kampus</span>
+              <div class="feb-pills" data-filter-group="campus">
+                <button type="button" class="feb-pill is-active" data-val="all" data-i18n="f_all">Semua</button>
+                <button type="button" class="feb-pill" data-val="yogyakarta">Yogyakarta</button>
+                <button type="button" class="feb-pill" data-val="jakarta">Jakarta</button>
+              </div>
+            </div>
+
+            <div class="feb-filter-group">
+              <span class="feb-filter-lbl" data-i18n="f_lang">Bahasa</span>
+              <div class="feb-pills" data-filter-group="lang">
+                <button type="button" class="feb-pill is-active" data-val="all" data-i18n="f_all">Semua</button>
+                <button type="button" class="feb-pill" data-val="id">Indonesia</button>
+                <button type="button" class="feb-pill" data-val="en">English</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="feb-program-grid" id="program-grid" aria-live="polite">
+            <!-- Hydrated by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Three Departments & Research Clusters -->
+      <section id="departments" class="feb-section feb-surface-alabaster" data-wp-block="[feb_ugm_departments] · Departments & Research">
+        <div class="feb-container">
+          <div class="feb-section-head">
+            <p class="feb-eyebrow-burnt" data-i18n="dept_eyebrow">3 Pilar Keilmuan &amp; Klaster Riset</p>
+            <h2 class="feb-heading" data-i18n="dept_heading">Departemen Akuntansi, Ilmu Ekonomi &amp; Manajemen</h2>
+            <p class="feb-lead" data-i18n="dept_desc">Seluruh program studi FEB UGM ditopang oleh riset bereputasi internasional, pusat kajian kebijakan, dan kolaborasi industri.</p>
+          </div>
+
+          <div class="feb-dept-grid" id="dept-grid">
+            <!-- Hydrated by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <section class="feb-section feb-surface-charcoal v2-campus" data-wp-block="[feb_ugm_campus] · Campus Explorer">
+        <div class="feb-container v2-campus-grid"><div><p class="feb-eyebrow-orange-light" data-v2-id="Dua lokasi pembelajaran" data-v2-en="Two learning locations">Dua lokasi pembelajaran</p><h2 class="feb-heading feb-heading-light" data-v2-id="Jelajahi kampus" data-v2-en="Explore our campuses">Jelajahi kampus</h2><p class="feb-lead feb-lead-light" data-v2-id="Pilih lokasi untuk melihat ilustrasi arsitektur dari purwarupa awal." data-v2-en="Choose a location to see the architectural concept from the original prototype.">Pilih lokasi untuk melihat ilustrasi arsitektur dari purwarupa awal.</p></div>          <div class="feb-hero-visual">
+            <div class="feb-arch-card">
+              <div class="feb-arch-head">
+                <span class="feb-arch-kicker" id="hero-visual-kicker">Ekosistem Kampus FEB UGM</span>
+                <div class="feb-arch-tabs">
+                  <button type="button" class="feb-arch-tab is-active" data-campus-art="jogja">Yogyakarta</button>
+                  <button type="button" class="feb-arch-tab" data-campus-art="jakarta">Jakarta</button>
+                </div>
+              </div>
+
+              <!-- Yogyakarta SVG -->
+              <div class="feb-arch-art is-active" data-art-panel="jogja">
+                <svg viewBox="0 0 520 320" width="100%" height="auto" role="img" aria-label="Ilustrasi Kampus FEB UGM Bulaksumur Yogyakarta">
+                  <defs>
+                    <linearGradient id="skyJ" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#14181E"/>
+                      <stop offset="100%" stop-color="#252C37"/>
+                    </linearGradient>
+                    <linearGradient id="glowO" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#F37021" stop-opacity="0.38"/>
+                      <stop offset="100%" stop-color="#F37021" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="520" height="320" fill="url(#skyJ)"/>
+                  <circle cx="425" cy="72" r="54" fill="url(#glowO)"/>
+                  <circle cx="425" cy="72" r="19" fill="#F37021" opacity="0.92"/>
+                  <path d="M0 232 L115 162 L178 124 L248 172 L348 140 L444 196 L520 172 L520 320 L0 320 Z" fill="#1D232D" opacity="0.8"/>
+                  <polygon points="84,174 260,110 436,174" fill="#262D38" stroke="#F37021" stroke-width="1.4"/>
+                  <polygon points="148,149 260,96 372,149" fill="#1C212A" stroke="#F37021" stroke-width="1.2"/>
+                  <rect x="104" y="174" width="312" height="102" fill="#1A1F28" stroke="rgba(243,112,33,0.48)" stroke-width="1.2"/>
+                  <g stroke="#F37021" stroke-width="1.1" opacity="0.82">
+                    <line x1="136" y1="174" x2="136" y2="276"/>
+                    <line x1="184" y1="174" x2="184" y2="276"/>
+                    <line x1="232" y1="174" x2="232" y2="276"/>
+                    <line x1="288" y1="174" x2="288" y2="276"/>
+                    <line x1="336" y1="174" x2="336" y2="276"/>
+                    <line x1="384" y1="174" x2="384" y2="276"/>
+                  </g>
+                  <g fill="#F37021" opacity="0.24">
+                    <rect x="146" y="192" width="28" height="32" rx="2"/>
+                    <rect x="194" y="192" width="28" height="32" rx="2"/>
+                    <rect x="298" y="192" width="28" height="32" rx="2"/>
+                    <rect x="346" y="192" width="28" height="32" rx="2"/>
+                  </g>
+                  <rect x="242" y="206" width="36" height="70" fill="#F37021" opacity="0.3" stroke="#F37021" stroke-width="1.2"/>
+                  <rect x="0" y="276" width="520" height="44" fill="#12151B"/>
+                  <line x1="60" y1="276" x2="460" y2="276" stroke="#EA5B0C" stroke-width="2"/>
+                  <text x="260" y="303" text-anchor="middle" fill="#D4D8E0" font-family="Poppins, sans-serif" font-size="11" letter-spacing="2.2">BULAKSUMUR · KAMPUS YOGYAKARTA</text>
+                </svg>
+              </div>
+
+              <!-- Jakarta SVG -->
+              <div class="feb-arch-art" data-art-panel="jakarta">
+                <svg viewBox="0 0 520 320" width="100%" height="auto" role="img" aria-label="Ilustrasi Kampus FEB UGM Saharjo Jakarta">
+                  <defs>
+                    <linearGradient id="skyK" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#12151B"/>
+                      <stop offset="100%" stop-color="#232933"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="520" height="320" fill="url(#skyK)"/>
+                  <g fill="#1C212A" stroke="rgba(255,255,255,0.1)" stroke-width="1">
+                    <rect x="26" y="125" width="54" height="151"/>
+                    <rect x="92" y="88" width="46" height="188"/>
+                    <rect x="380" y="98" width="52" height="178"/>
+                    <rect x="442" y="138" width="54" height="138"/>
+                  </g>
+                  <rect x="172" y="54" width="176" height="222" fill="#222832" stroke="#F37021" stroke-width="1.5"/>
+                  <rect x="190" y="38" width="140" height="16" fill="#181C22" stroke="#F37021" stroke-width="1.2"/>
+                  <g stroke="#F37021" stroke-width="0.9" opacity="0.58">
+                    <line x1="184" y1="82" x2="336" y2="82"/>
+                    <line x1="184" y1="110" x2="336" y2="110"/>
+                    <line x1="184" y1="138" x2="336" y2="138"/>
+                    <line x1="184" y1="166" x2="336" y2="166"/>
+                    <line x1="184" y1="194" x2="336" y2="194"/>
+                    <line x1="184" y1="222" x2="336" y2="222"/>
+                  </g>
+                  <g fill="#F37021" opacity="0.34">
+                    <rect x="192" y="88" width="58" height="15"/>
+                    <rect x="270" y="116" width="58" height="15"/>
+                    <rect x="192" y="144" width="90" height="15"/>
+                    <rect x="256" y="172" width="72" height="15"/>
+                  </g>
+                  <rect x="224" y="232" width="72" height="44" fill="#F37021" opacity="0.22" stroke="#F37021" stroke-width="1.2"/>
+                  <rect x="0" y="276" width="520" height="44" fill="#12151B"/>
+                  <line x1="60" y1="276" x2="460" y2="276" stroke="#EA5B0C" stroke-width="2"/>
+                  <text x="260" y="303" text-anchor="middle" fill="#D4D8E0" font-family="Poppins, sans-serif" font-size="11" letter-spacing="2.2">DR. SAHARJO · KAMPUS JAKARTA</text>
+                </svg>
+              </div>
+
+              <div class="feb-arch-foot">
+                <span class="feb-arch-addr" id="arch-addr">Jl. Sosio Humaniora No. 1 &amp; Jl. Teknika Utara, Bulaksumur</span>
+                <span class="feb-arch-tags" id="arch-tags">S1 · IUP · PPAk · MBA · MAKSI · MEP · MD</span>
+              </div>
+            </div>
+          </div>
+</div>
+      </section>
+
+      <!-- 7. Admissions Wave Timeline -->
+      <section id="admissions" class="feb-section feb-surface-charcoal" data-wp-block="[feb_ugm_admissions] · UM UGM Wave Timeline">
+        <div class="feb-container feb-adm-grid">
+          <div>
+            <p class="feb-eyebrow-orange-light" data-i18n="adm_eyebrow">Linimasa Admisi · Periode 2026/2027</p>
+            <h2 class="feb-heading feb-heading-light" data-i18n="adm_heading">Alur Seleksi Resmi via UM UGM</h2>
+            <p class="feb-lead feb-lead-light" data-i18n="adm_desc">Seluruh pendaftaran S1 IUP, Profesi PPAk, Magister (MBA, MAKSI, MEP, MSc), dan Doktor diproses terpusat melalui portal resmi Universitas Gadjah Mada (um.ugm.ac.id).</p>
+            <div class="feb-adm-ctas">
+              <a href="https://um.ugm.ac.id" target="_blank" rel="noopener noreferrer" class="feb-btn feb-btn-orange" data-i18n="adm_cta">Daftar via UM UGM</a>
+              <button type="button" class="feb-btn feb-btn-outline-light" data-open-modal="brochure" data-i18n="cta_brochure">Simulasi Brosur</button>
+            </div>
+          </div>
+
+          <div class="feb-wave-panel">
+            <div class="feb-wave-tabs" id="wave-tabs" role="group" aria-label="Gelombang admisi">
+              <button type="button" class="feb-wave-tab" data-wave="1">Gelombang 1</button>
+              <button type="button" class="feb-wave-tab" data-wave="2">Gelombang 2</button>
+              <button type="button" class="feb-wave-tab" data-wave="3">Gelombang 3</button>
+              <button type="button" class="feb-wave-tab is-active" data-wave="4">Gelombang 4</button>
+            </div>
+            <div id="wave-card">
+              <!-- Hydrated by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Filterable Faculty & Prodi Events Hub -->
+      <section id="events" class="feb-section feb-surface-white" data-wp-block="[feb_ugm_events] · Cross-Prodi Events Hub">
+        <div class="feb-container">
+          <div class="feb-events-head">
+            <div>
+              <p class="feb-eyebrow-burnt" data-i18n="evt_eyebrow">Kalender Akademik &amp; Eksekutif</p>
+              <h2 class="feb-heading" data-i18n="evt_heading">Open House, Kuliah Tamu &amp; Seminar Riset</h2>
+            </div>
+            <div class="feb-pills" id="event-filter-pills">
+              <button type="button" class="feb-pill is-active" data-evt-cat="all" data-i18n="cat_all">Semua</button>
+              <button type="button" class="feb-pill" data-evt-cat="info" data-i18n="cat_info">Open House</button>
+              <button type="button" class="feb-pill" data-evt-cat="research" data-i18n="cat_research">Seminar Riset</button>
+              <button type="button" class="feb-pill" data-evt-cat="executive" data-i18n="cat_exec">Forum Eksekutif</button>
+            </div>
+          </div>
+
+          <div class="feb-events-grid" id="events-grid">
+            <!-- Hydrated by app.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. Unified 4-Column Institutional Footer -->
+    <footer class="feb-footer">
+      <div class="feb-container">
+        <div class="feb-footer-grid">
+          <div>
+            <div class="feb-footer-lockup">
+              <span class="feb-footer-badge">FEB UGM</span>
+              <span class="feb-footer-title">Universitas Gadjah Mada</span>
+            </div>
+            <p class="feb-footer-copy" data-i18n="footer_copy">Fakultas Ekonomika dan Bisnis Universitas Gadjah Mada — Satu Sistem Desain Terpadu untuk S1, IUP, PPAk, MBA/MM, MAKSI, MEP, serta Magister Sains &amp; Doktor.</p>
+            <div class="feb-footer-accred">AACSB Accredited · LAMEMBA Unggul · ABEST21 · QS #1 Indonesia</div>
+          </div>
+
+          <div>
+            <h4 class="feb-footer-head" data-i18n="ft_prodi">Portal Program Studi</h4>
+            <ul class="feb-footer-list">
+              <li><a href="#top" data-switch-profile="s1">Sarjana (S1) &amp; IUP</a></li>
+              <li><a href="#top" data-switch-profile="ppak">Profesi Akuntan (PPAk)</a></li>
+              <li><a href="#top" data-switch-profile="mba">MBA / Magister Manajemen</a></li>
+              <li><a href="#top" data-switch-profile="maksi">Magister Akuntansi (MAKSI)</a></li>
+              <li><a href="#top" data-switch-profile="mep">Magister Ekonomika Pembangunan</a></li>
+              <li><a href="#top" data-switch-profile="md">Magister Sains &amp; Doktor (MD)</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="feb-footer-head" data-i18n="ft_campus">Lokasi Kampus</h4>
+            <p class="feb-footer-meta"><strong>Yogyakarta:</strong> Jl. Sosio Humaniora No. 1 &amp; Jl. Teknika Utara, Bulaksumur, Sleman 55281</p>
+            <p class="feb-footer-meta"><strong>Jakarta:</strong> Jl. Dr. Saharjo No. 83, Tebet, Jakarta Selatan 12850</p>
+          </div>
+
+          <div>
+            <h4 class="feb-footer-head" data-i18n="ft_eco">Ekosistem UGM</h4>
+            <ul class="feb-footer-list">
+              <li><a href="https://feb.ugm.ac.id" target="_blank" rel="noopener noreferrer">feb.ugm.ac.id</a></li>
+              <li><a href="https://ugm.ac.id" target="_blank" rel="noopener noreferrer">ugm.ac.id</a></li>
+              <li><a href="https://um.ugm.ac.id" target="_blank" rel="noopener noreferrer">UM UGM Admissions</a></li>
+              <li><a href="https://simaster.ugm.ac.id" target="_blank" rel="noopener noreferrer">SIMASTER UGM</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="feb-footer-bottom">
+          <span>&copy; 2026 Fakultas Ekonomika dan Bisnis Universitas Gadjah Mada — Modern Design System Prototype.</span>
+          <span class="feb-footer-note">V2 · Immersive Design Preview · <a href="../">V1</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Compare Dock -->
+    <div class="feb-compare-dock" id="compare-dock" hidden>
+      <div class="feb-dock-inner">
+        <div class="feb-dock-chips" id="dock-chips"></div>
+        <div class="feb-dock-actions">
+          <button type="button" class="feb-btn feb-btn-ghost-dark feb-btn-sm" id="btn-clear-compare" data-i18n="dock_clear">Hapus</button>
+          <button type="button" class="feb-btn feb-btn-orange feb-btn-sm" id="btn-open-compare" data-i18n="dock_compare">Bandingkan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curriculum & Details Modal -->
+    <div class="feb-modal-backdrop" data-modal="curriculum" hidden role="dialog" aria-modal="true" aria-label="Curriculum">
+      <div class="feb-modal feb-modal-lg">
+        <button type="button" class="feb-modal-close" data-close-modal aria-label="Tutup">&times;</button>
+        <div id="curriculum-body"></div>
+      </div>
+    </div>
+
+    <!-- Compare Side-by-Side Modal -->
+    <div class="feb-modal-backdrop" data-modal="compare" hidden role="dialog" aria-modal="true" aria-label="Compare">
+      <div class="feb-modal feb-modal-xl">
+        <button type="button" class="feb-modal-close" data-close-modal aria-label="Tutup">&times;</button>
+        <p class="feb-eyebrow-burnt">Perbandingan Berdampingan</p>
+        <h3 class="feb-modal-title">Matriks Program Studi FEB UGM</h3>
+        <div class="feb-table-wrap" id="compare-body"></div>
+      </div>
+    </div>
+
+    <!-- Brochure Request Modal -->
+    <div class="feb-modal-backdrop" data-modal="brochure" hidden role="dialog" aria-modal="true" aria-label="Brochure">
+      <div class="feb-modal">
+        <button type="button" class="feb-modal-close" data-close-modal aria-label="Tutup">&times;</button>
+        <p class="feb-eyebrow-burnt">FEB UGM · 2026/2027</p>
+        <h3 class="feb-modal-title" data-i18n="m_brochure_title">Simulasi Brosur FEB UGM</h3>
+        <p class="feb-modal-sub" data-i18n="m_brochure_sub">Uji alur permintaan brosur untuk program studi pilihan Anda.</p>
+        <p class="v2-form-note" data-v2-id="Simulasi. Tidak ada pengiriman email atau pengumpulan data pribadi." data-v2-en="Demo only. No emails are sent and no personal data is collected.">Simulasi. Tidak ada pengiriman email atau pengumpulan data pribadi.</p><form class="feb-form" id="form-brochure">
+          <div class="feb-field">
+            <label for="brochure-prodi-select" data-v2-id="Program studi diminati" data-v2-en="Program of interest">Program studi diminati</label>
+            <select id="brochure-prodi-select">
+              <option>Sarjana (S1) / IUP FEB UGM</option>
+              <option>Pendidikan Profesi Akuntansi (PPAk)</option>
+              <option>MBA / Magister Manajemen (MM)</option>
+              <option>Magister Akuntansi (MAKSI)</option>
+              <option>Magister Ekonomika Pembangunan (MEP)</option>
+              <option>Magister Sains &amp; Doktor (MD)</option>
+            </select>
+          </div>
+          <button type="submit" class="feb-btn feb-btn-orange feb-btn-full" data-v2-id="Uji permintaan brosur" data-v2-en="Test brochure request">Uji permintaan brosur</button>
+          <div class="feb-form-status" id="brochure-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Event RSVP Modal -->
+    <div class="feb-modal-backdrop" data-modal="rsvp" hidden role="dialog" aria-modal="true" aria-label="Rsvp">
+      <div class="feb-modal">
+        <button type="button" class="feb-modal-close" data-close-modal aria-label="Tutup">&times;</button>
+        <p class="feb-eyebrow-burnt">Konfirmasi Kehadiran</p>
+        <h3 class="feb-modal-title">Daftar Agenda FEB UGM</h3>
+        <p class="feb-modal-sub" id="rsvp-event-title"></p>
+        <form class="feb-form" id="form-rsvp"><p class="v2-form-note" data-v2-id="Simulasi RSVP. Tidak ada pendaftaran aktual atau pengiriman email." data-v2-en="RSVP demo. No actual registration or email is sent.">Simulasi RSVP. Tidak ada pendaftaran aktual atau pengiriman email.</p><button type="submit" class="feb-btn feb-btn-orange feb-btn-full" data-v2-id="Uji RSVP" data-v2-en="Test RSVP">Uji RSVP</button><div class="feb-form-status" id="rsvp-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/logic.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/immersive.js"></script>
+</body>
+</html>
