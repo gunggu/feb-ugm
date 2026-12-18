@@ -1,0 +1,36 @@
+name: FEB UGM V2 pre-deployment audit
+on:
+  push:
+    branches: [feb-v2-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JS and unit tests
+        run: |
+          for file in v2/assets/js/*.js; do node --check "$file"; done
+          node v2/tests/logic.test.cjs
+      - name: Install browser test runtime
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Browser interaction and responsive audit
+        run: |
+          mkdir -p audit-output
+          python3 -m http.server 8765 > /tmp/feb-audit-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          node v2/tests/browser.test.cjs
+      - name: Save audit screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feb-v2-audit-screenshots
+          path: audit-output/
